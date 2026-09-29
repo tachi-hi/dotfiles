@@ -16,7 +16,6 @@ brew "fd"            # find replacement
 brew "ripgrep"       # grep replacement
 brew "zoxide"        # cd replacement (smart directory jumping)
 brew "fzf"           # fuzzy finder
-brew "git-delta"     # git diff viewer
 
 # Prompt
 brew "starship"      # cross-shell prompt

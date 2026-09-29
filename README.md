@@ -68,6 +68,7 @@ For shell-specific settings, edit `.bashrc` or `.zshrc` respectively.
 
 - 日常操作の手間を減らす。`rm`・`cp`・`mv` は標準動作を使い、確認が必要なときだけ `-i` を指定する。
 - グローバルのコミット前チェックでは whitespace の指摘を警告にとどめ、コミットを許可する。必要に応じて `git diff --check`（ステージ済みの変更は `git diff --cached --check`）で確認する。
+- `git diff` は Git 標準の表示を使い、外部の差分ビューアを自動適用しない。既存のターミナルで delta が有効な場合は `unset GIT_PAGER` で解除する。
 - コマンドは正式名で使う。シェル・Git の省略エイリアスは設けず、色付けなど表示を調整する設定を維持する。
 - 共通設定は `shell/common.sh`、シェル固有の設定は `.bashrc` / `.zshrc` に置く。
 - シェル起動を軽く保つ。ツールのインストール・更新はセットアップ時にまとめ、起動時は利用可能なツールの初期化に絞ることを目指す。

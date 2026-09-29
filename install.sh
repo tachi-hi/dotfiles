@@ -122,15 +122,6 @@ install_with_apt() {
         curl -sS https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | bash
     fi
 
-    # delta
-    if ! command -v delta &> /dev/null; then
-        log_info "Installing delta..."
-        DELTA_VERSION=$(curl -s https://api.github.com/repos/dandavison/delta/releases/latest | jq -r .tag_name)
-        curl -Lo /tmp/delta.deb "https://github.com/dandavison/delta/releases/download/${DELTA_VERSION}/git-delta_${DELTA_VERSION}_amd64.deb"
-        sudo dpkg -i /tmp/delta.deb || sudo apt install -f -y
-        rm /tmp/delta.deb
-    fi
-
     # gh (GitHub CLI)
     if ! command -v gh &> /dev/null; then
         curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg

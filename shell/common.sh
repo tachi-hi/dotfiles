@@ -72,11 +72,6 @@ if type fzf > /dev/null 2>&1; then
     fi
 fi
 
-# delta (better git diff) - only enable if installed
-if type delta > /dev/null 2>&1; then
-    export GIT_PAGER="delta"
-fi
-
 # Useful functions (human use)
 # fzf + cd
 fcd() {

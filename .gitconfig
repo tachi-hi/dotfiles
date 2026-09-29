@@ -9,7 +9,6 @@
     editor = vim
     autocrlf = input
     excludesfile = ~/.config/git/ignore
-    # pager is set via GIT_PAGER in shell config (only if delta is installed)
     # グローバル hooks ディレクトリ。注意: これを設定すると個別リポの .git/hooks/ は無視される
     hooksPath = ~/.config/git/hooks
     # 差分表示・コミット前の警告で検出する whitespace エラー種別
@@ -34,21 +33,6 @@
 
 [merge]
     conflictstyle = diff3
-
-[diff]
-    colorMoved = default
-
-# Delta configuration (beautiful diffs)
-[delta]
-    navigate = true
-    light = false
-    side-by-side = true
-    line-numbers = true
-    syntax-theme = Dracula
-    plus-style = "syntax #003800"
-    minus-style = "syntax #3f0001"
-
-# [interactive] diffFilter is set via shell config (only if delta is installed)
 
 [color]
     ui = auto

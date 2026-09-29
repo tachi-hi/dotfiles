@@ -135,7 +135,6 @@ check_tools() {
         "fd:fd (better find)"
         "rg:ripgrep (better grep)"
         "zoxide:zoxide (smarter cd)"
-        "delta:delta (better git diff)"
         "ghq:ghq (repo manager)"
         "lazygit:lazygit (TUI git)"
         "atuin:atuin (history search)"
