@@ -55,31 +55,6 @@ if command -v dircolors > /dev/null; then
     fi
 fi
 
-# Basic aliases
-alias sl='ls'
-alias sudu='sudo du -h --max-depth=1 .'
-
-# =============================================================================
-# Modern CLI tools (explicit aliases - don't override standard commands)
-# Standard commands (ls, cat, find, grep) remain unchanged for AI tools
-# =============================================================================
-
-# eza/exa - modern ls (human-friendly aliases)
-if type eza > /dev/null 2>&1; then
-    alias ll='eza -la --icons --group-directories-first'
-    alias la='eza -a --icons --group-directories-first'
-    alias lt='eza -T --icons --level=2'
-    alias lta='eza -Ta --icons --level=2'
-fi
-
-# bat - syntax highlighting (explicit alias, don't override cat)
-if type bat > /dev/null 2>&1; then
-    alias cath='bat'  # cat with highlighting
-    alias catp='bat --paging=always'
-fi
-
-# fd/rg - available directly, don't override find/grep
-
 # zoxide (smarter cd)
 if type zoxide > /dev/null 2>&1; then
     # Will be initialized in shell-specific config
@@ -120,16 +95,6 @@ fgl() {
     git log --oneline | fzf --preview 'git show {1}' | cut -d' ' -f1 | xargs git show
 }
 
-# Quick directory navigation
-alias ..='cd ..'
-alias ...='cd ../..'
-alias ....='cd ../../..'
-
-# rm は標準動作を使い、確認が必要な場合は rm -i を明示する。
-# 上書き時の確認
-alias mv='mv -i'
-alias cp='cp -i'
-
 # =============================================================================
 # ghq - Git repository manager
 # =============================================================================
@@ -145,17 +110,6 @@ if type ghq > /dev/null 2>&1; then
             cd "$(ghq root)/$repo"
         fi
     }
-
-    # Quick clone
-    alias get='ghq get'
-fi
-
-# =============================================================================
-# lazygit - TUI Git client
-# =============================================================================
-if type lazygit > /dev/null 2>&1; then
-    alias lg='lazygit'
-    alias lzg='lazygit'
 fi
 
 # =============================================================================
@@ -164,13 +118,4 @@ fi
 if type direnv > /dev/null 2>&1; then
     # Hook is initialized in shell-specific config
     export DIRENV_LOG_FORMAT=""  # Suppress output
-fi
-
-# =============================================================================
-# GitHub CLI
-# =============================================================================
-if type gh > /dev/null 2>&1; then
-    alias pr='gh pr'
-    alias issue='gh issue'
-    alias repo='gh repo'
 fi

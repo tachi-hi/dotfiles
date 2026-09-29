@@ -50,61 +50,6 @@
 
 # [interactive] diffFilter is set via shell config (only if delta is installed)
 
-# Useful aliases
-[alias]
-    # Status
-    s = status -sb
-    st = status
-
-    # Logs
-    l = log --oneline -20
-    lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
-    ll = log --oneline --graph --all
-    last = log -1 HEAD --stat
-
-    # Branches
-    br = branch
-    bra = branch -a
-    co = checkout
-    cob = checkout -b
-    sw = switch
-    swc = switch -c
-
-    # Commits
-    cm = commit -m
-    ca = commit --amend
-    can = commit --amend --no-edit
-
-    # Diff
-    d = diff
-    ds = diff --staged
-    dc = diff --cached
-
-    # Reset
-    unstage = reset HEAD --
-    undo = reset --soft HEAD~1
-
-    # Stash
-    ss = stash save
-    sp = stash pop
-    sl = stash list
-
-    # Remote
-    f = fetch --all --prune
-    p = push
-    pf = push --force-with-lease
-    pl = pull
-
-    # Interactive
-    ri = rebase -i
-    rc = rebase --continue
-    ra = rebase --abort
-
-    # Misc
-    aliases = config --get-regexp alias
-    contributors = shortlog --summary --numbered
-    whoami = config user.email
-
 [color]
     ui = auto
     branch = auto
