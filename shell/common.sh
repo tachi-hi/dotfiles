@@ -125,8 +125,8 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 
-# Safety aliases
-alias rm='rm -i'
+# rm は標準動作を使い、確認が必要な場合は rm -i を明示する。
+# 上書き時の確認
 alias mv='mv -i'
 alias cp='cp -i'
 

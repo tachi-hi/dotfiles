@@ -17,7 +17,7 @@ dotfiles/
 │   └── common.sh          # Shared shell configuration
 ├── .bashrc               # Bash-specific configuration
 ├── .zshrc                # Zsh-specific configuration
-├── matplotlibrc          # Matplotlib configuration
+├── .matplotlib/matplotlibrc # Matplotlib configuration
 ├── deploy.sh             # Deployment script
 └── README.md
 ```
@@ -38,7 +38,7 @@ dotfiles/
 
 The script will:
 - Create symbolic links for shell configuration files
-- Copy matplotlib configuration to ~/.matplotlib/
+- Link matplotlib configuration to ~/.matplotlib/
 - Backup existing files automatically
 - Skip files that are already correctly configured
 
@@ -64,6 +64,19 @@ The script will:
 
 To add new common functionality, edit `shell/common.sh`.
 For shell-specific settings, edit `.bashrc` or `.zshrc` respectively.
+
+## メンテナンス方針
+
+- 日常操作の手間を減らす。`rm` は標準動作を使い、確認が必要なときだけ `rm -i` を指定する。`cp` と `mv` の上書き確認は維持する。
+- グローバルのコミット前チェックでは whitespace の指摘を警告にとどめ、コミットを許可する。必要に応じて `git diff --check`（ステージ済みの変更は `git diff --cached --check`）で確認する。
+- 共通設定は `shell/common.sh`、シェル固有の設定は `.bashrc` / `.zshrc` に置く。
+- シェル起動を軽く保つ。ツールのインストール・更新はセットアップ時にまとめ、起動時は利用可能なツールの初期化に絞ることを目指す。
+- PATH は存在するディレクトリを追加し、設定を再読み込みしても重複が増えない形に整える。
+- 変更は目的ごとに小さく分け、Bash / Zsh の構文と変更箇所の動作を確認する。配備処理は一時ディレクトリで検証してから適用する。
+
+シェル設定はシンボリックリンクで参照されるため、編集後は新しいターミナルで反映される。
+今回の `rm` の変更を既存のターミナルに反映するには `unalias rm` を実行する。
+設定の再読み込みだけでは、以前に定義された alias は消えない。
 
 ## Safety Features
 

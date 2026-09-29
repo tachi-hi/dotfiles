@@ -12,7 +12,7 @@
     # pager is set via GIT_PAGER in shell config (only if delta is installed)
     # グローバル hooks ディレクトリ。注意: これを設定すると個別リポの .git/hooks/ は無視される
     hooksPath = ~/.config/git/hooks
-    # コミット前チェックで弾く whitespace エラー種別
+    # 差分表示・コミット前の警告で検出する whitespace エラー種別
     whitespace = trailing-space,space-before-tab,tab-in-indent
 
 [apply]
