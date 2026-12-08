@@ -24,6 +24,18 @@ unset _path
 PATH=$PATH:/opt/homebrew/bin/
 PATH=$PATH:/opt/homebrew/anaconda3/bin/
 
+# Prepend user-local tool paths (if present and not already in PATH)
+for _dir in "$HOME/.antigravity-ide/antigravity-ide/bin" "$HOME/.local/bin"; do
+    if [ -d "$_dir" ]; then
+        case ":$PATH:" in
+            *":$_dir:"*) ;;
+            *) PATH="$_dir:$PATH" ;;
+        esac
+    fi
+done
+unset _dir
+export PATH
+
 # diff -> colordiff
 if [[ -x `which colordiff` ]]; then
   alias diff='colordiff'
@@ -113,4 +125,19 @@ fi
 if type direnv > /dev/null 2>&1; then
     # Hook is initialized in shell-specific config
     export DIRENV_LOG_FORMAT=""  # Suppress output
+fi
+
+# =============================================================================
+# Antigravity (macOS)
+# =============================================================================
+if [ "$(uname)" = 'Darwin' ]; then
+    # Antigravity IDE で開く（例: agi または agi ../other-repo）
+    agi() {
+        open -a "Antigravity IDE" "${1:-.}"
+    }
+
+    # Antigravity App（GUI 対話アプリ）を開く（例: aga または aga ../other-repo）
+    aga() {
+        open -a "Antigravity" "${1:-.}"
+    }
 fi
