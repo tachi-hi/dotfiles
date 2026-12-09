@@ -9,9 +9,7 @@
     editor = vim
     autocrlf = input
     excludesfile = ~/.config/git/ignore
-    # グローバル hooks ディレクトリ。注意: これを設定すると個別リポの .git/hooks/ は無視される
-    hooksPath = ~/.config/git/hooks
-    # 差分表示・コミット前の警告で検出する whitespace エラー種別
+    # 差分表示や git diff --check で検出する whitespace エラー種別
     whitespace = trailing-space,space-before-tab,tab-in-indent
 
 [apply]
